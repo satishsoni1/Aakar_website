@@ -1,0 +1,20 @@
+# ---------------------------------------------------------------------------
+# FALLBACK ONLY - use this if you CANNOT set the domain's Document Root to
+# the "public" folder in cPanel.
+#
+# Rename this file to ".htaccess" and place it in the SAME folder that holds
+# "artisan", "app/", "public/" etc. (i.e. your public_html). It forwards every
+# request into Laravel's public/ front controller and blocks direct access to
+# the framework files.
+# ---------------------------------------------------------------------------
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct access to sensitive paths
+    RewriteRule ^(\.env|composer\.(json|lock)|artisan|storage/|bootstrap/|app/|config/|database/|routes/|resources/|tests/|vendor/) - [F,L]
+
+    # Send everything else into public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

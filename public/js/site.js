@@ -37,12 +37,21 @@
   }
 
   // ── Scroll reveal ──
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+  var revealEls = document.querySelectorAll('.reveal');
+  var revealAll = function () { revealEls.forEach(function (el) { el.classList.add('visible'); }); };
+
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+    revealEls.forEach(function (el) { observer.observe(el); });
+    // failsafe: never leave content hidden if the observer never fires for it
+    setTimeout(revealAll, 2500);
+  } else {
+    revealAll();
+  }
 
   // ── Nav background on scroll ──
   var nav = document.querySelector('nav');

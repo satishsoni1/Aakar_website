@@ -1,58 +1,66 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Aakar Architects & Consultants — website
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel **10** application (runs on **PHP 8.1**+). Converted from the original
+static HTML pages, with an enlarged type scale for readability, a responsive
+layout + mobile nav, a rolling client-logo bar, and the shared architectural
+renders wired in.
 
-## About Laravel
+## Requirements
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP >= 8.1
+- Composer
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Run locally
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env        # already present after create-project
+php artisan key:generate    # only if APP_KEY is empty
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Visit http://127.0.0.1:8000.
 
-## Contributing
+There is **no database** and **no build step** — CSS/JS are plain files in
+`public/`. Blade views are server-rendered.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Structure
 
-## Code of Conduct
+| Path | Purpose |
+|------|---------|
+| `routes/web.php` | one route per page + `POST /contact` |
+| `app/Http/Controllers/PageController.php` | home (passes the client list) |
+| `app/Http/Controllers/ContactController.php` | contact form: validates, logs the enquiry, redirects back with a flash message |
+| `resources/views/layouts/app.blade.php` | master layout (head, fonts, CSS/JS) |
+| `resources/views/partials/` | `nav`, `footer`, `client-bar` |
+| `resources/views/pages/` | the 7 pages |
+| `public/css/site.css` | the whole stylesheet (versioned via `?v=` in the layout) |
+| `public/js/site.js` | custom cursor, scroll-reveal, mobile nav, accordion, project tabs |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Swapping in real assets
 
-## Security Vulnerabilities
+All images live in `public/images/`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| File | Used for | Notes |
+|------|----------|-------|
+| `logo.png` | nav + footer + favicon | The real Aakar logo. It is rendered **white** on the dark header via a CSS filter (`.nav-logo-mark`). To show it in brand colour instead, drop a white/transparent PNG here and remove the `filter:` line in `site.css`. |
+| `hero.jpg` | home hero background | Shown very subtly (opacity ~0.16). Landscape image works best. Home hero auto-hides it if the file is missing. |
+| `hero-glass.jpg` | inner-page hero accent (Who We Are) | |
+| `projects/p1.jpg … p6.jpg` | "Selected Work" gallery on Clients & Projects, and inner-page hero accents | Portrait 3:4 crops look best in the gallery. |
+| `clients/` | reserved for real client logo images | The rolling bar currently uses styled text wordmarks (see below). |
 
-## License
+### Rolling client-logo bar
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+`resources/views/partials/client-bar.blade.php` renders an auto-scrolling strip
+of client names as text wordmarks. The list is
+`App\Http\Controllers\PageController::CLIENTS`.
+
+To use real logo images: add `public/images/clients/<slug>.svg` files and replace
+the `<span>{{ $client }}</span>` in the partial with the commented-out `<img>`
+line right above it.
+
+## Contact form
+
+`POST /contact` validates and currently just `logger()->info(...)`s the enquiry.
+Wire up mail in `ContactController::submit()` (there's a `TODO` marking the spot)
+and set a recipient address in config/env.
