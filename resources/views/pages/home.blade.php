@@ -144,7 +144,7 @@
       <a href="{{ route('clients-projects') }}" class="btn-ghost reveal d2">All Clients &amp; Projects &rarr;</a>
     </div>
   </div>
-  @include('partials.client-bar', ['clients' => $clients])
+  @include('partials.client-bar')
 </section>
 
 <!-- METRICS -->

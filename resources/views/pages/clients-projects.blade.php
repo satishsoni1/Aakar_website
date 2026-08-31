@@ -3,17 +3,6 @@
 @section('title', 'Clients & Projects | Aakar Architects & Consultants')
 
 @php
-$clientList = [
-  'Shapoorji Pallonji','Godrej Properties','TATA / Richa Realtors','Mahindra Lifespace','Runwal Group',
-  'Kanakia Spaces','Ajmera MK Group','Ruparel Realty','D.B. Realty','Brookfield',
-  'Phoenix Mills','Rockfort / Leela Hotel','Fairmont Hotel (Shrem)','Sunteck Realty','HubTown',
-  'Kolte Patil Developers','Neptune Group','Lakhani Builders','Sugee Developer','Tridhaatu / Rustomjee',
-  'Satellite Group','Naman Developer','Ornate Spaces','Onesound Infraprojects','Ashwin Seth (Montana)',
-  'Evershine Construction','Grace Properties','Royal Realtors','Pashmina Developers','Dynamix Construction',
-  'Shah Housecon','Swaroop Constructions','Ashoka Developers','Shreeji Constructions','Dharati Nirman',
-  'Future Group','Karmvir Hotel','Raptokos Brett & Co.','HBS Developers','Dheeraj + Atul Projects',
-];
-
 // [client, location, category, area]
 $projects = [
   ['Shapoorji Pallonji Group','Juhu','Residential','11.00'],
@@ -97,8 +86,10 @@ $tabs = [
       <p class="section-intro reveal d2" style="max-width:300px;text-align:right">Trusted by residential, SRA and commercial developers across Mumbai Metropolitan Region.</p>
     </div>
     <div class="logo-grid reveal">
-      @foreach ($clientList as $name)
-        <div class="logo-cell"><span class="logo-name">{{ $name }}</span></div>
+      @foreach (config('clients.logos', []) as $c)
+        <div class="logo-cell">
+          <img src="{{ asset('images/clients/'.$c['file']) }}" alt="{{ $c['name'] }}" loading="lazy">
+        </div>
       @endforeach
     </div>
   </div>

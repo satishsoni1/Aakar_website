@@ -29,7 +29,8 @@ There is **no database** and **no build step** — CSS/JS are plain files in
 | Path | Purpose |
 |------|---------|
 | `routes/web.php` | one route per page + `POST /contact` |
-| `app/Http/Controllers/PageController.php` | home (passes the client list) |
+| `app/Http/Controllers/PageController.php` | renders the home page |
+| `config/clients.php` | ordered list of client logos (file + name) — used by the rolling bar and the Clients page grid |
 | `app/Http/Controllers/ContactController.php` | contact form: validates, saves to `contact_enquiries`, emails the team, redirects back with a flash message |
 | `app/Models/ContactEnquiry.php`, `app/Mail/ContactEnquiryMail.php` | enquiry model + mailable (`resources/views/emails/contact-enquiry.blade.php`) |
 | `resources/views/layouts/app.blade.php` | master layout (head, fonts, CSS/JS) |
@@ -48,17 +49,14 @@ All images live in `public/images/`.
 | `hero.jpg` | home hero background | Shown very subtly (opacity ~0.16). Landscape image works best. Home hero auto-hides it if the file is missing. |
 | `hero-glass.jpg` | inner-page hero accent (Who We Are) | |
 | `projects/p1.jpg … p6.jpg` | "Selected Work" gallery on Clients & Projects, and inner-page hero accents | Portrait 3:4 crops look best in the gallery. |
-| `clients/` | reserved for real client logo images | The rolling bar currently uses styled text wordmarks (see below). |
+| `clients/*.png` | the 45 client logos (from aakararchitect.org/our-clients) | Shown on light chips so the mostly-dark wordmarks stay legible on the dark theme. |
 
-### Rolling client-logo bar
+### Client logos
 
-`resources/views/partials/client-bar.blade.php` renders an auto-scrolling strip
-of client names as text wordmarks. The list is
-`App\Http\Controllers\PageController::CLIENTS`.
-
-To use real logo images: add `public/images/clients/<slug>.svg` files and replace
-the `<span>{{ $client }}</span>` in the partial with the commented-out `<img>`
-line right above it.
+The rolling bar (`resources/views/partials/client-bar.blade.php`) and the grid on
+the Clients & Projects page both read **`config/clients.php`** — an ordered list
+of `['file' => '…​.png', 'name' => '…']`. To add / reorder / rename, edit that
+file and drop the PNG in `public/images/clients/`.
 
 ## Contact form
 
