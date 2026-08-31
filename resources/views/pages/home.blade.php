@@ -18,14 +18,14 @@
     <div><div class="stat-num">45</div><div class="stat-label">Team Members</div></div>
     <div><div class="stat-num">500+</div><div class="stat-label">Projects</div></div>
   </div>
-  <p class="hero-eyebrow">Single Window Consultant &middot; Mumbai Metropolitan Region &middot; Est. 2005</p>
-  <h1 class="hero-h1">Navigating<br><em>Regulatory</em><br>Complexity.</h1>
-  <p class="hero-desc">Aakar bridges developers and civic authorities &mdash; simplifying the approval process for real estate projects across Mumbai and beyond.</p>
-  <div class="hero-actions">
+  <p class="hero-eyebrow reveal">Single Window Consultant &middot; Mumbai Metropolitan Region &middot; Est. 2005</p>
+  <h1 class="hero-h1 reveal d1">Navigating<br><em>Regulatory</em><br>Complexity.</h1>
+  <p class="hero-desc reveal d2">Aakar bridges developers and civic authorities &mdash; simplifying the approval process for real estate projects across Mumbai and beyond.</p>
+  <div class="hero-actions reveal d3">
     <a href="{{ route('what-we-do') }}" class="btn-primary">Our Services</a>
     <a href="{{ route('contact') }}" class="btn-ghost">Get in Touch</a>
   </div>
-  <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
+  <div class="hero-scroll reveal d4"><div class="scroll-line"></div><span>Scroll</span></div>
 </section>
 
 <!-- MARQUEE -->

@@ -1,6 +1,6 @@
 <nav>
   <a href="{{ route('home') }}" class="nav-logo" aria-label="Aakar Architects &amp; Consultants — home">
-    <img src="{{ asset('images/logo.png') }}" alt="Aakar Architects &amp; Consultants" class="nav-logo-mark">
+    <img src="{{ asset('images/logo.png') }}" alt="Aakar Architects &amp; Consultants" class="nav-logo-mark" width="69" height="46">
   </a>
 
   <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">

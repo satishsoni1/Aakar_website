@@ -3,7 +3,7 @@
     <div class="footer-inner">
       <div>
         <a href="{{ route('home') }}" class="nav-logo footer-logo">
-          <img src="{{ asset('images/logo.png') }}" alt="Aakar Architects &amp; Consultants" class="nav-logo-mark">
+          <img src="{{ asset('images/logo.png') }}" alt="Aakar Architects &amp; Consultants" class="nav-logo-mark" width="78" height="52">
         </a>
         <p class="footer-brand-text">A single window consultant bridging developers and authorities across Mumbai Metropolitan Region since 2005.</p>
       </div>

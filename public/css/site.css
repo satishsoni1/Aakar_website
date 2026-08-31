@@ -17,7 +17,7 @@
   --ease:cubic-bezier(0.25,0.46,0.45,0.94);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{
   background:var(--ink);color:var(--text);
   font-family:var(--ff-body);
@@ -74,7 +74,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .page-hero-grid{position:absolute;inset:0;z-index:1;background-image:linear-gradient(rgba(200,164,90,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,164,90,.04) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 80% at 30% 50%,black 40%,transparent 100%)}
 .page-hero-accent{position:absolute;top:10%;right:12%;z-index:1;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(200,164,90,.06) 0%,transparent 70%);animation:pulse 9s ease-in-out infinite}
 .page-hero .container{position:relative;z-index:2}
-.page-hero-eyebrow{font-family:var(--ff-mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:14px}
+.page-hero-eyebrow{font-family:var(--ff-mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .page-hero-eyebrow::before{content:'';display:block;width:40px;height:1px;background:var(--gold-dim)}
 .page-hero-h1{font-family:var(--ff-head);font-size:clamp(46px,5.5vw,82px);font-weight:300;line-height:1.05;color:var(--text);max-width:860px;margin-bottom:26px}
 .page-hero-h1 em{font-style:italic;color:var(--gold)}
@@ -94,7 +94,7 @@ section{position:relative;z-index:1}
 .bordered-top{border-top:1px solid var(--border-2)}
 .section-pad{padding:120px 0}
 .section-pad-sm{padding:80px 0}
-.section-label{font-family:var(--ff-mono);font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.section-label{font-family:var(--ff-mono);font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
 .section-label::before{content:'';display:block;width:32px;height:1px;background:var(--gold-dim)}
 .section-h2{font-family:var(--ff-head);font-size:clamp(34px,4vw,60px);font-weight:300;line-height:1.1;color:var(--text)}
 .section-h2 em{font-style:italic;color:var(--gold)}
@@ -301,7 +301,14 @@ footer{background:var(--ink);border-top:1px solid var(--border-2);padding:64px 0
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.visible{opacity:1;transform:none}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  /* never let entrance animations leave content invisible */
+  .hero-eyebrow,h1.hero-h1,.hero-desc,.hero-actions,.hero-stats,.hero-scroll,
+  .page-hero-eyebrow,.page-hero-h1,.page-hero-desc,.page-hero-actions{
+    animation:none!important;opacity:1!important;transform:none!important
+  }
+}
 
 /* ── TEAM TEASER ── */
 .team-teaser-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--border-2)}
@@ -316,21 +323,25 @@ footer{background:var(--ink);border-top:1px solid var(--border-2);padding:64px 0
 /* ── HOME HERO ── */
 #hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 48px 88px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:0;background:linear-gradient(135deg,#0B0D10 0%,#111620 50%,#0E1118 100%)}
-.hero-photo{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;opacity:.4}
-.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,16,.7) 0%,rgba(11,13,16,.45) 40%,rgba(11,13,16,.92) 100%)}
+.hero-photo{position:absolute;inset:0;z-index:0;background-size:cover;background-position:right center;opacity:.16;filter:grayscale(.5)}
+.hero-photo::after{content:'';position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(11,13,16,.96) 0%,rgba(11,13,16,.7) 40%,rgba(11,13,16,.3) 75%,rgba(11,13,16,.55) 100%),
+  linear-gradient(180deg,rgba(11,13,16,.3) 0%,rgba(11,13,16,.2) 45%,rgba(11,13,16,.9) 100%)}
 .hero-grid{position:absolute;inset:0;z-index:1;background-image:linear-gradient(rgba(200,164,90,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,164,90,.04) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%)}
 .hero-glow{position:absolute;top:15%;right:10%;z-index:1;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(200,164,90,.07) 0%,transparent 70%);animation:pulse 8s ease-in-out infinite}
 .hero-glow-2{position:absolute;bottom:20%;left:5%;z-index:1;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(200,164,90,.04) 0%,transparent 70%);animation:pulse 12s ease-in-out infinite reverse}
-.hero-stats{position:absolute;right:48px;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:34px;text-align:right;animation:fadeIn 1s 1.2s both}
+.hero-stats{position:absolute;right:48px;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:34px;text-align:right}
 .stat-num{font-family:var(--ff-head);font-size:38px;font-weight:300;color:var(--gold);line-height:1}
 .stat-label{font-family:var(--ff-mono);font-size:11px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:4px}
-.hero-eyebrow{position:relative;z-index:2;font-family:var(--ff-mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;display:flex;align-items:center;gap:16px;animation:fadeUp .8s .3s both}
+.hero-eyebrow{position:relative;z-index:2;font-family:var(--ff-mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;max-width:100%}
 .hero-eyebrow::before{content:'';display:block;width:48px;height:1px;background:var(--gold-dim)}
-h1.hero-h1{position:relative;z-index:2;font-family:var(--ff-head);font-size:clamp(56px,7vw,108px);font-weight:300;line-height:1;letter-spacing:-.01em;color:var(--text);max-width:900px;margin-bottom:34px;animation:fadeUp .9s .5s both}
+h1.hero-h1{position:relative;z-index:2;font-family:var(--ff-head);font-size:clamp(56px,7vw,108px);font-weight:300;line-height:1;letter-spacing:-.01em;color:var(--text);max-width:900px;margin-bottom:34px}
 h1.hero-h1 em{font-style:italic;color:var(--gold)}
-.hero-desc{position:relative;z-index:2;font-size:16.5px;font-weight:400;color:var(--muted);max-width:500px;line-height:1.85;margin-bottom:46px;animation:fadeUp .9s .7s both}
-.hero-actions{position:relative;z-index:2;display:flex;gap:14px;animation:fadeUp .9s .9s both;flex-wrap:wrap}
-.hero-scroll{position:absolute;right:48px;bottom:88px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;animation:fadeIn 1s 1.4s both}
+.hero-desc{position:relative;z-index:2;font-size:16.5px;font-weight:400;color:var(--muted);max-width:500px;line-height:1.85;margin-bottom:46px}
+.hero-actions{position:relative;z-index:2;display:flex;gap:14px;flex-wrap:wrap}
+.hero-scroll{position:absolute;right:48px;bottom:88px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px}
+/* hero entrance now uses the shared .reveal mechanism (see markup) so it
+   degrades cleanly and never leaves content stuck hidden */
 .hero-scroll span{font-family:var(--ff-mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl}
 .scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,#8A6E38,transparent);animation:scrollPulse 2s ease-in-out infinite}
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -389,6 +400,9 @@ h1.hero-h1 em{font-style:italic;color:var(--gold)}
   .container{padding:0 22px}
   nav{padding:0 22px}
   .person-card{padding:32px}
+  .growth-row{flex-wrap:wrap;gap:4px}
+  .growth-details{text-align:left}
+  .flex-head{margin-bottom:40px}
   .cursor-dot,.cursor-ring{display:none}
   body{cursor:auto}
   a,button{cursor:pointer}
