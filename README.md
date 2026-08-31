@@ -30,7 +30,8 @@ There is **no database** and **no build step** — CSS/JS are plain files in
 |------|---------|
 | `routes/web.php` | one route per page + `POST /contact` |
 | `app/Http/Controllers/PageController.php` | home (passes the client list) |
-| `app/Http/Controllers/ContactController.php` | contact form: validates, logs the enquiry, redirects back with a flash message |
+| `app/Http/Controllers/ContactController.php` | contact form: validates, saves to `contact_enquiries`, emails the team, redirects back with a flash message |
+| `app/Models/ContactEnquiry.php`, `app/Mail/ContactEnquiryMail.php` | enquiry model + mailable (`resources/views/emails/contact-enquiry.blade.php`) |
 | `resources/views/layouts/app.blade.php` | master layout (head, fonts, CSS/JS) |
 | `resources/views/partials/` | `nav`, `footer`, `client-bar` |
 | `resources/views/pages/` | the 7 pages |
@@ -61,6 +62,11 @@ line right above it.
 
 ## Contact form
 
-`POST /contact` validates and currently just `logger()->info(...)`s the enquiry.
-Wire up mail in `ContactController::submit()` (there's a `TODO` marking the spot)
-and set a recipient address in config/env.
+`POST /contact` validates the input, **stores it in the `contact_enquiries`
+table**, then **emails it** to `config('mail.contact_to')` (env `CONTACT_TO`,
+default `admin@aakararchitect.org`) using `App\Mail\ContactEnquiryMail`. A mail
+failure is caught and logged — the DB row is still saved and the visitor still
+sees the thank-you. A hidden honeypot field (`website`) rejects bot spam.
+
+Setup: run `php artisan migrate`, and configure `MAIL_*` + `CONTACT_TO` in
+`.env` (see `DEPLOY.md` §3b).

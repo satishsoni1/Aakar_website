@@ -64,6 +64,10 @@
 
         <form action="{{ route('contact.submit') }}" method="POST">
           @csrf
+          {{-- anti-spam honeypot: hidden from people, tempting to bots --}}
+          <div style="position:absolute;left:-9999px" aria-hidden="true">
+            <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
           <div class="form-row-2 reveal d2">
             <div class="form-group">
               <label class="form-label" for="fname">First Name</label>

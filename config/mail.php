@@ -114,6 +114,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Contact Form Recipient
+    |--------------------------------------------------------------------------
+    |
+    | Where website contact-form enquiries are emailed. Override with the
+    | CONTACT_TO environment variable.
+    |
+    */
+
+    'contact_to' => env('CONTACT_TO', 'admin@aakararchitect.org'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Markdown Mail Settings
     |--------------------------------------------------------------------------
     |

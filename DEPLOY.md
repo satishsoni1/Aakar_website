@@ -40,6 +40,34 @@ php artisan config:clear
 
 Edit `.env`: set `APP_URL` to your real domain.
 
+## 3b. Database + mail (for the contact form)
+
+The contact form **saves every enquiry to a `contact_enquiries` table** and also
+**emails it** to `CONTACT_TO` (default `admin@aakararchitect.org`).
+
+1. cPanel → **MySQL Databases**: create a database and a user, add the user to
+   the database with **All Privileges**.
+2. Put those credentials in `.env` (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`).
+3. Create the table:
+
+   ```bash
+   php artisan migrate --force
+   ```
+
+4. cPanel → **Email Accounts**: create e.g. `website@your-domain.com`, then set
+   `MAIL_USERNAME` / `MAIL_PASSWORD` / `MAIL_HOST` / `MAIL_PORT` in `.env`
+   (cPanel shows the exact SMTP settings under *Connect Devices*). Set
+   `CONTACT_TO` to where enquiries should land.
+5. Test:
+
+   ```bash
+   php artisan tinker --execute="Mail::raw('test', fn(\$m)=>\$m->to(config('mail.contact_to'))->subject('test'));"
+   ```
+
+If mail can't be configured yet, the site still works — enquiries are stored in
+the database (and a failure is written to `storage/logs/laravel.log`). View them
+with phpMyAdmin, or ask me to add a small protected admin page.
+
 ## 4. Point the web server at `public/`
 
 **Preferred:** in cPanel → *Domains* (or *Addon/Subdomains*), set the
