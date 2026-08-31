@@ -61,6 +61,12 @@ chmod -R 775 storage bootstrap/cache
 
 (On cPanel `755` is usually enough; the web user owns the files.)
 
+> **Do NOT run `php artisan storage:link`.** This site serves every image from
+> `public/images/` directly and never uses the public storage disk, so the
+> symlink isn't needed. Many shared hosts also disable PHP's `symlink()`
+> function, which makes that command fail with
+> `Call to undefined function ... symlink()` — that error is safe to ignore.
+
 ## 6. Production caches (optional but recommended)
 
 ```bash
